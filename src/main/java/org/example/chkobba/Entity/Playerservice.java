@@ -14,6 +14,7 @@ public class Playerservice {
     }
     public void cardsWonUpdate(Player player, ArrayList<Card> chosenCards ){
         player.wonCards.addAll(chosenCards);
+        chosenCards.clear();
     }
     public void numOfCards4P (Player player1,Player player2,Player player3,Player player4){
         if ((player1.wonCards.size() + player3.wonCards.size()) == 20){
