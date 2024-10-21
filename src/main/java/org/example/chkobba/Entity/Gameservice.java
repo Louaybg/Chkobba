@@ -1,28 +1,30 @@
 package org.example.chkobba.Entity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import static org.example.chkobba.Entity.CardType.*;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Scanner;
-
-
+import java.util.Collections;
+@Service
 public class Gameservice {
-//    public static int GetPlayers(){
-//        Scanner numPlayers = new Scanner(System.in);
-//        System.out.print("Get Players : ");
-//        return numPlayers.nextInt();
-//    }
-//    ArrayList<Card> deck = new ArrayList<Card>() ;
-//    ArrayList<Card> Table  = new ArrayList<Card>() ;
-    public static void fillTable(ArrayList<Card> deck , ArrayList<Card> Table){
+    public int GetPlayers(){
+        Scanner numPlayers = new Scanner(System.in);
+        System.out.print("Get Players : ");
+        return numPlayers.nextInt();
+    }
+    @Autowired
+    Playerservice playerservice ;
+    public  void fillTable(ArrayList<Card> deck , ArrayList<Card> Table){
         for (int i = 0; i < 4; i++) {
             Table.add(deck.removeFirst());
         }
     }
-    public static void addToTable( ArrayList<Card> chosenCards, ArrayList<Card> table){
-        table.add(chosenCards);
-        chosenCards.clear();
+    public  void addToTable( ArrayList<Card> chosenCards, ArrayList<Card> table){
+        table.addAll(chosenCards);
     }
-
-    public static void choosingCards(Player player1 , ArrayList<Card> Table ){
+    public  void Round(Player player1,Player player2 , ArrayList<Card> Table ){
         ArrayList<Card> chosenCardsFromTable= new ArrayList<>();
         Scanner yourCard = new Scanner(System.in);
         System.out.println("table cards are :"+ Table);
@@ -65,14 +67,24 @@ public class Gameservice {
             }
         }
         if (checkSum(chosenCardsFromTable)){
-            cardsWonUpdate()#
+            playerservice.cardsWonUpdate(player1 , chosenCardsFromTable);
             System.out.println("congrats your won cards have been updated !");
+            if (Table.size()==0){
+                System.out.println("chkobba");
+                player1.score= player1.score+1;
+            }
+            player1.lasteat=true ;
+            player2.lasteat=false ;
             return;
         }
         addToTable(chosenCardsFromTable, Table);
         System.out.println("your sum was not correct you have now lost your card ");
     }
-    public static boolean checkSum(ArrayList<Card> chosenCards ){
+    /**
+     * check sum of a list
+     * @return a true statement if the sum is correct
+     */
+    public boolean checkSum(ArrayList<Card> chosenCards ){
         int target = chosenCards.getFirst().number  ;
         int sum = 0 ;
         for (int i = 1; i < chosenCards.size(); i++) {
@@ -82,6 +94,23 @@ public class Gameservice {
             return true;
         }
         return false;
+    }
+    public void LastRound(Player player1 , Player player2 , ArrayList<Card> Table ){
+        if (player1.lasteat){
+            playerservice.cardsWonUpdate(player1 , Table);
+            return;
+        }
+        playerservice.cardsWonUpdate(player2 , Table);
+    }
+    public List<Card> createDeck(){
+        List<Card> deck = new ArrayList<>();
+        for (int i = 1; i < 11; i++) {
+            for (CardType cardType : CardType.values()) {
+                deck.add(new Card(i,cardType)) ;
+            }
+        }
+        Collections.shuffle(deck);
+        return deck ;
     }
 
 

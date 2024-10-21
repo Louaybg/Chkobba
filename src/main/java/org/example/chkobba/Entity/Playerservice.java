@@ -1,8 +1,11 @@
 package org.example.chkobba.Entity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
 import java.util.ArrayList;
 import static java.nio.file.Files.size;
 import static org.example.chkobba.Entity.CardType.*;
-
+@Component
 public class Playerservice {
     public void refill(Player player, ArrayList<Card> deck) {
         for (int i = 0; i < 3; i++) {
@@ -90,6 +93,8 @@ public class Playerservice {
         }
         return count;
     }
+    public void
+
 
 
 
