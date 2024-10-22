@@ -11,20 +11,25 @@ import java.util.Collections;
 public class Gameservice {
     public int GetPlayers(){
         Scanner numPlayers = new Scanner(System.in);
-        System.out.print("Get Players : ");
-        return numPlayers.nextInt();
+        System.out.print("2 or 4 players : ");
+        int players = numPlayers.nextInt();
+        while ((players != 2 ) || (players != 4)){
+            System.out.print("2 or 4 players : ");
+            players = numPlayers.nextInt();
+        }
+        return players;
     }
     @Autowired
     Playerservice playerservice ;
     public  void fillTable(ArrayList<Card> deck , ArrayList<Card> Table){
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             Table.add(deck.removeFirst());
         }
     }
     public  void addToTable( ArrayList<Card> chosenCards, ArrayList<Card> table){
         table.addAll(chosenCards);
     }
-    public  void Round(Player player1,Player player2 , ArrayList<Card> Table ){
+    public void Round(Player player1,Player player2 , ArrayList<Card> Table ){
         ArrayList<Card> chosenCardsFromTable= new ArrayList<>();
         Scanner yourCard = new Scanner(System.in);
         System.out.println("table cards are :"+ Table);
@@ -69,7 +74,7 @@ public class Gameservice {
         if (checkSum(chosenCardsFromTable)){
             playerservice.cardsWonUpdate(player1 , chosenCardsFromTable);
             System.out.println("congrats your won cards have been updated !");
-            if (Table.size()==0){
+            if (Table.isEmpty()){
                 System.out.println("chkobba");
                 player1.score= player1.score+1;
             }
@@ -102,8 +107,8 @@ public class Gameservice {
         }
         playerservice.cardsWonUpdate(player2 , Table);
     }
-    public List<Card> createDeck(){
-        List<Card> deck = new ArrayList<>();
+    public ArrayList<Card> createDeck(){
+        ArrayList<Card> deck = new ArrayList<>();
         for (int i = 1; i < 11; i++) {
             for (CardType cardType : CardType.values()) {
                 deck.add(new Card(i,cardType)) ;

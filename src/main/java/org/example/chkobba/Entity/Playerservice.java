@@ -5,10 +5,12 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import static java.nio.file.Files.size;
 import static org.example.chkobba.Entity.CardType.*;
+
+
 @Component
 public class Playerservice {
     public void refill(Player player, ArrayList<Card> deck) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 4; i++) {
             player.cards.add(deck.removeFirst());
         }
     }
@@ -93,10 +95,13 @@ public class Playerservice {
         }
         return count;
     }
-    public void
 
 
-
-
-
+    public void scoreCounter(Player player1 , Player player2) {
+        numOfCards2P(player1, player2);
+        sevenDiamonds(player1);
+        sevenDiamonds(player2);
+        diamondsCounter(player1, player2);
+        numOf7and6(player1, player2);
+    }
 }

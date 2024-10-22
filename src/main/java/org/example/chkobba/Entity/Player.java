@@ -15,4 +15,44 @@ public class Player {
         cards = new ArrayList<>();
         wonCards = new ArrayList<>();
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public boolean isLasteat() {
+        return lasteat;
+    }
+
+    public void setLasteat(boolean lasteat) {
+        this.lasteat = lasteat;
+    }
+
+    public ArrayList<Card> getCards() {
+        return cards;
+    }
+
+    public void setCards(ArrayList<Card> cards) {
+        this.cards = cards;
+    }
+
+    public ArrayList<Card> getWonCards() {
+        return wonCards;
+    }
+
+    public void setWonCards(ArrayList<Card> wonCards) {
+        this.wonCards = wonCards;
+    }
 }
