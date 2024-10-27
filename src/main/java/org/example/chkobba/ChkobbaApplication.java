@@ -1,5 +1,4 @@
 package org.example.chkobba;
-
 import org.example.chkobba.Entity.Card;
 import org.example.chkobba.Entity.Gameservice;
 import org.example.chkobba.Entity.Player;
@@ -8,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.task.TaskExecutionProperties;
-
 import static org.example.chkobba.Entity.CardType.*;
 import java.util.ArrayList;
 import java.util.Collections;
