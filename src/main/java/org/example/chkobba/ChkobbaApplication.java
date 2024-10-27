@@ -44,26 +44,12 @@ public class ChkobbaApplication {
 					playerservice.refill(player2, deck);
 				}
 				gameservice.LastRound(player1, player2, table);
-				playerservice.scoreCounter(player1, player2);
+				playerservice.end2pGame(player1, player2);
 			}
 		}
+		if (players==4){
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		}
 
 
 	}

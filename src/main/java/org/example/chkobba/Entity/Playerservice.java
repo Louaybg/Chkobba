@@ -10,7 +10,7 @@ import static org.example.chkobba.Entity.CardType.*;
 @Component
 public class Playerservice {
     public void refill(Player player, ArrayList<Card> deck) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
             player.cards.add(deck.removeFirst());
         }
     }
@@ -97,11 +97,29 @@ public class Playerservice {
     }
 
 
-    public void scoreCounter(Player player1 , Player player2) {
+    public void end2pGame(Player player1 , Player player2) {
         numOfCards2P(player1, player2);
         sevenDiamonds(player1);
         sevenDiamonds(player2);
         diamondsCounter(player1, player2);
         numOf7and6(player1, player2);
     }
+    public void end4pGame(Player player1 , Player player2 , Player player3 ,Player player4) {
+        Player player1und3 = new Player(player1.name+"+"+player3.name , player1.score +player3.score);
+        Player player2und4 = new Player(player2.name+"+"+player4.name , player2.score +player4.score);
+        player1und3.wonCards.addAll(player1.wonCards);
+        player1und3.wonCards.addAll(player3.wonCards);
+        player2und4.wonCards.addAll(player2.wonCards);
+        player2und4.wonCards.addAll(player4.wonCards);
+        numOfCards2P(player1und3, player2und4);
+        sevenDiamonds(player1und3);
+        sevenDiamonds(player2und4);
+        diamondsCounter(player1und3, player2und4);
+        numOf7and6(player1und3, player2und4);
+        player1.score = player1und3.score;
+        player2.score = player2und4.score;
+        player3.score = player1und3.score;
+        player4.score = player2und4.score;
+    }
+
 }

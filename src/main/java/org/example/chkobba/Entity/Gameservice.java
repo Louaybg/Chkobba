@@ -14,15 +14,16 @@ public class Gameservice {
         System.out.print("2 or 4 players : ");
         int players = numPlayers.nextInt();
         while ((players != 2 ) || (players != 4)){
+            Scanner numPlayers1= new Scanner(System.in);
             System.out.print("2 or 4 players : ");
-            players = numPlayers.nextInt();
+            players = numPlayers1.nextInt();
         }
         return players;
     }
     @Autowired
     Playerservice playerservice ;
     public  void fillTable(ArrayList<Card> deck , ArrayList<Card> Table){
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 4; i++) {
             Table.add(deck.removeFirst());
         }
     }
@@ -38,7 +39,8 @@ public class Gameservice {
         int numOfCard = yourCard.nextInt();
         while ((numOfCard > player1.cards.size() )||( numOfCard <= 0 )) {
             System.out.print("choose your index card : ");
-            numOfCard = yourCard.nextInt();
+            Scanner yourCard1 = new Scanner(System.in);
+            numOfCard = yourCard1.nextInt();
         }
         chosenCardsFromTable.add(player1.cards.get(numOfCard-1));
         player1.cards.remove(numOfCard-1);
@@ -48,24 +50,26 @@ public class Gameservice {
         System.out.print("how many cards from the table are you choosing : ");
         int cardsfromtable=numOfWantedCardsFromTable.nextInt();
         while ((cardsfromtable > Table.size() )||( cardsfromtable < 0 )) {
+            Scanner numOfWantedCardsFromTable1 = new Scanner(System.in);
             System.out.print("wrong , how many cards from the table are you choosing :  ");
-            cardsfromtable = numOfWantedCardsFromTable.nextInt();
+            cardsfromtable = numOfWantedCardsFromTable1.nextInt();
         }
         if (cardsfromtable ==0){
             addToTable(chosenCardsFromTable, Table);
-            System.out.println("new card have been added to the table no won cards for you ");
+            System.out.println("new card have been added to the table , no won cards for you ");
             return;
         }
         if (cardsfromtable != 0){
             int indexFromTable ;
             Scanner indexOfTableCards = new Scanner(System.in);
-            for (int i = 0; i < cardsfromtable+1; i++) {
+            for (int i = 0; i < cardsfromtable; i++) {
                 System.out.println("table cards are :"+ Table);
                 System.out.println("choose index of the cards on the table  :");
                 indexFromTable=indexOfTableCards.nextInt();
                 while (indexFromTable>Table.size()||indexFromTable<0) {
+                    Scanner indexOfTableCards1 = new Scanner(System.in);
                     System.out.println("choose index of the cards on the table again  :");
-                    indexFromTable=indexOfTableCards.nextInt();
+                    indexFromTable=indexOfTableCards1.nextInt();
                 }
                 chosenCardsFromTable.add(Table.get(indexFromTable-1));
                 Table.remove(indexFromTable-1);
@@ -109,7 +113,7 @@ public class Gameservice {
     }
     public ArrayList<Card> createDeck(){
         ArrayList<Card> deck = new ArrayList<>();
-        for (int i = 1; i < 11; i++) {
+        for (int i = 1; i < 10; i++) {
             for (CardType cardType : CardType.values()) {
                 deck.add(new Card(i,cardType)) ;
             }
