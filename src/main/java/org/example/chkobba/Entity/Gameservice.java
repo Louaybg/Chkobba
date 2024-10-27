@@ -10,18 +10,16 @@ import java.util.Collections;
 @Service
 public class Gameservice {
     public int GetPlayers(){
-        Scanner numPlayers = new Scanner(System.in);
-        System.out.print("2 or 4 players : ");
-        int players = numPlayers.nextInt();
-        while ((players != 2 ) || (players != 4)){
-            Scanner numPlayers1= new Scanner(System.in);
+        int players = 0 ;
+        while ((players != 2 ) && (players != 4) ){
             System.out.print("2 or 4 players : ");
+            Scanner numPlayers1= new Scanner(System.in);
             players = numPlayers1.nextInt();
+            System.out.println("number of players is : " + players);
         }
         return players;
     }
-    @Autowired
-    Playerservice playerservice ;
+    Playerservice playerservice= new Playerservice() ;
     public  void fillTable(ArrayList<Card> deck , ArrayList<Card> Table){
         for (int i = 0; i < 4; i++) {
             Table.add(deck.removeFirst());
@@ -176,9 +174,11 @@ public class Gameservice {
     public void LastRound(Player player1 , Player player2 , ArrayList<Card> Table ){
         if (player1.lasteat){
             playerservice.cardsWonUpdate(player1 , Table);
+            System.out.println(player1.getName()+" got the rest of the cards");
             return;
         }
         playerservice.cardsWonUpdate(player2 , Table);
+        System.out.println(player2.getName()+" got the rest of the cards");
     }
     public void lastRound4p(Player player1 , Player player2,Player player3 , Player player4 , ArrayList<Card> Table ){
         if (player1.lasteat){
@@ -196,7 +196,7 @@ public class Gameservice {
     }
     public ArrayList<Card> createDeck(){
         ArrayList<Card> deck = new ArrayList<>();
-        for (int i = 1; i < 10; i++) {
+        for (int i = 1; i < 11; i++) {
             for (CardType cardType : CardType.values()) {
                 deck.add(new Card(i,cardType)) ;
             }
