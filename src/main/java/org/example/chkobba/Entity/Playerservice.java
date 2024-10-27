@@ -116,10 +116,10 @@ public class Playerservice {
         sevenDiamonds(player2und4);
         diamondsCounter(player1und3, player2und4);
         numOf7and6(player1und3, player2und4);
-        player1.score = player1und3.score;
-        player2.score = player2und4.score;
-        player3.score = player1und3.score;
-        player4.score = player2und4.score;
+        player1.score =player1.score+ player1und3.score;
+        player2.score =player2.score+ player2und4.score;
+        player3.score =player3.score+ player1und3.score;
+        player4.score =player4.score+ player2und4.score;
     }
 
 }

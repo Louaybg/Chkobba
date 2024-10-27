@@ -30,7 +30,7 @@ public class Gameservice {
     public  void addToTable( ArrayList<Card> chosenCards, ArrayList<Card> table){
         table.addAll(chosenCards);
     }
-    public void Round(Player player1,Player player2 , ArrayList<Card> Table ){
+    public void Round2P(Player player1,Player player2 , ArrayList<Card> Table ){
         ArrayList<Card> chosenCardsFromTable= new ArrayList<>();
         Scanner yourCard = new Scanner(System.in);
         System.out.println("table cards are :"+ Table);
@@ -82,12 +82,81 @@ public class Gameservice {
                 System.out.println("chkobba");
                 player1.score= player1.score+1;
             }
-            player1.lasteat=true ;
-            player2.lasteat=false ;
-            return;
+            updateLastEat2P(player1 , player2);
+            return ;
         }
         addToTable(chosenCardsFromTable, Table);
         System.out.println("your sum was not correct you have now lost your card ");
+    }
+    public void Round4P(Player player1,Player player2 , Player player3,Player player4,ArrayList<Card> Table ){
+        ArrayList<Card> chosenCardsFromTable= new ArrayList<>();
+        Scanner yourCard = new Scanner(System.in);
+        System.out.println("table cards are :"+ Table);
+        System.out.println("your cards are : " + player1.cards);
+        System.out.print("choose your index card : ");
+        int numOfCard = yourCard.nextInt();
+        while ((numOfCard > player1.cards.size() )||( numOfCard <= 0 )) {
+            System.out.print("choose your index card : ");
+            Scanner yourCard1 = new Scanner(System.in);
+            numOfCard = yourCard1.nextInt();
+        }
+        chosenCardsFromTable.add(player1.cards.get(numOfCard-1));
+        player1.cards.remove(numOfCard-1);
+
+        Scanner numOfWantedCardsFromTable = new Scanner(System.in);
+        System.out.println("table cards are :"+Table);
+        System.out.print("how many cards from the table are you choosing : ");
+        int cardsfromtable=numOfWantedCardsFromTable.nextInt();
+        while ((cardsfromtable > Table.size() )||( cardsfromtable < 0 )) {
+            Scanner numOfWantedCardsFromTable1 = new Scanner(System.in);
+            System.out.print("wrong , how many cards from the table are you choosing :  ");
+            cardsfromtable = numOfWantedCardsFromTable1.nextInt();
+        }
+        if (cardsfromtable ==0){
+            addToTable(chosenCardsFromTable, Table);
+            System.out.println("new card have been added to the table , no won cards for you ");
+            return;
+        }
+        if (cardsfromtable != 0){
+            int indexFromTable ;
+            Scanner indexOfTableCards = new Scanner(System.in);
+            for (int i = 0; i < cardsfromtable; i++) {
+                System.out.println("table cards are :"+ Table);
+                System.out.println("choose index of the cards on the table  :");
+                indexFromTable=indexOfTableCards.nextInt();
+                while (indexFromTable>Table.size()||indexFromTable<0) {
+                    Scanner indexOfTableCards1 = new Scanner(System.in);
+                    System.out.println("choose index of the cards on the table again  :");
+                    indexFromTable=indexOfTableCards1.nextInt();
+                }
+                chosenCardsFromTable.add(Table.get(indexFromTable-1));
+                Table.remove(indexFromTable-1);
+            }
+        }
+        if (checkSum(chosenCardsFromTable)){
+            playerservice.cardsWonUpdate(player1 , chosenCardsFromTable);
+            System.out.println("congrats your won cards have been updated !");
+            if (Table.isEmpty()){
+                System.out.println("chkobba");
+                player1.score= player1.score+1;
+            }
+            updateLaseEat4P(player1 , player2, player3 , player4);
+            return ;
+        }
+        addToTable(chosenCardsFromTable, Table);
+        System.out.println("your sum was not correct you have now lost your card ");
+    }
+
+    public void updateLastEat2P(Player player1 , Player player2){
+        player1.lasteat=true ;
+        player2.lasteat = false ;
+    }
+    public void updateLaseEat4P(Player player1 , Player player2, Player player3 , Player player4 ){
+        player1.lasteat=true ;
+        player2.lasteat=false ;
+        player3.lasteat=false ;
+        player4.lasteat=false ;
+
     }
     /**
      * check sum of a list
@@ -110,6 +179,20 @@ public class Gameservice {
             return;
         }
         playerservice.cardsWonUpdate(player2 , Table);
+    }
+    public void lastRound4p(Player player1 , Player player2,Player player3 , Player player4 , ArrayList<Card> Table ){
+        if (player1.lasteat){
+            playerservice.cardsWonUpdate(player1 , Table);
+        }
+        if (player2.lasteat){
+            playerservice.cardsWonUpdate(player2 , Table);
+        }
+        if (player3.lasteat){
+            playerservice.cardsWonUpdate(player3 , Table);
+        }
+        if (player4.lasteat){
+            playerservice.cardsWonUpdate(player4 , Table);
+        }
     }
     public ArrayList<Card> createDeck(){
         ArrayList<Card> deck = new ArrayList<>();
