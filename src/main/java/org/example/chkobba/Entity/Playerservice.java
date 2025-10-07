@@ -35,16 +35,16 @@ public class Playerservice {
         }
         if (player1.wonCards.size() > 20 ) {
             scoreUp(player1);
-            System.out.println("player1 has more cards he gets a point");
+            System.out.println(player1.getName()+" has more cards he gets a point");
             return;
         }
         scoreUp(player2);
-        System.out.println("player2 has more cards he gets a point");
+        System.out.println(player2.getName()+" has more cards he gets a point");
     }
     public void sevenDiamonds(Player player){
-        Card importantCard = new Card(7,DIAMOND);
+        Card importantCard = new Card(7, DIAMOND);
         if (player.wonCards.contains(importantCard)){
-            System.out.println(player.getName()+"has 7 of diamonds he gets a point");
+            System.out.println(player.getName()+" has 7 of diamonds he gets a point");
             scoreUp(player);
         }
     }
@@ -67,11 +67,11 @@ public class Playerservice {
         }
         if (counterP1 > 5){
             scoreUp(player1);
-            System.out.println("player1 has more diamond cards gets a point ");
+            System.out.println(player1.getName()+" has more diamond cards gets a point ");
             return;
         }
         scoreUp(player2);
-        System.out.println(" player2 has more diamond cards he gets a point ");
+        System.out.println(player2.getName()+" has more diamond cards he gets a point ");
 
     }
 
@@ -88,20 +88,20 @@ public class Playerservice {
             }
             if (countNumber(player1.wonCards , 6)> 2){
                 scoreUp(player1);
-                System.out.println("player1 have more 6s he gets a point");
+                System.out.println(player1.getName()+" have more 6s he gets a point");
                 return;
             }
             scoreUp(player2);
-            System.out.println("player2 have more 6s he gets a point");
+            System.out.println(player2.getName()+" have more 6s he gets a point");
             return;
         }
         if (countNumber(player1.wonCards , 7)> 2){
             scoreUp(player1);
-            System.out.println("player1 have more 7s he gets a point");
+            System.out.println(player1.getName()+" have more 7s he gets a point");
             return;
         }
         scoreUp(player2);
-        System.out.println("player2 have more 7s he gets a point");
+        System.out.println(player2.getName()+" have more 7s he gets a point");
     }
 
     /**
@@ -126,8 +126,8 @@ public class Playerservice {
      * @param player2
      */
     public void end2pGame(Player player1 , Player player2) {
-        System.out.println("player1 won cards are " +player1.wonCards);
-        System.out.println("player2 won cards are " +player2.wonCards);
+        System.out.println(player1.getName()+ " won cards are " +player1.wonCards);
+        System.out.println(player2.getName()+ " won cards are " +player2.wonCards);
         numOfCards2P(player1, player2);
         sevenDiamonds(player1);
         sevenDiamonds(player2);

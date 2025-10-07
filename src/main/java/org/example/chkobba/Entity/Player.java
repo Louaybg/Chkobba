@@ -16,6 +16,10 @@ public class Player {
         wonCards = new ArrayList<>();
     }
 
+    public Player() {
+
+    }
+
     public String getName() {
         return name;
     }

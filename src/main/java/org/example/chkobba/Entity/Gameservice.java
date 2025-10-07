@@ -15,7 +15,11 @@ public class Gameservice {
             System.out.print("2 or 4 players : ");
             Scanner numPlayers1= new Scanner(System.in);
             players = numPlayers1.nextInt();
-            System.out.println("number of players is : " + players);
+            if (players != 4 && players != 2){
+                System.out.println("Invalid input what is the correct number of player ! ");
+            }else {
+                System.out.println("number of players is : " + players);
+            }
         }
         return players;
     }
@@ -54,7 +58,7 @@ public class Gameservice {
         }
         if (cardsfromtable ==0){
             addToTable(chosenCardsFromTable, Table);
-            System.out.println("new card have been added to the table , no won cards for you ");
+            System.out.println("new card have been added to the table , no won cards for you "+player1.getName());
             return;
         }
         if (cardsfromtable != 0){
@@ -62,11 +66,11 @@ public class Gameservice {
             Scanner indexOfTableCards = new Scanner(System.in);
             for (int i = 0; i < cardsfromtable; i++) {
                 System.out.println("table cards are :"+ Table);
-                System.out.println("choose index of the cards on the table  :");
+                System.out.print("choose index of the cards on the table  :");
                 indexFromTable=indexOfTableCards.nextInt();
                 while (indexFromTable>Table.size()||indexFromTable<0) {
                     Scanner indexOfTableCards1 = new Scanner(System.in);
-                    System.out.println("choose index of the cards on the table again  :");
+                    System.out.print("choose index of the cards on the table again  :");
                     indexFromTable=indexOfTableCards1.nextInt();
                 }
                 chosenCardsFromTable.add(Table.get(indexFromTable-1));
@@ -75,7 +79,7 @@ public class Gameservice {
         }
         if (checkSum(chosenCardsFromTable)){
             playerservice.cardsWonUpdate(player1 , chosenCardsFromTable);
-            System.out.println("congrats your won cards have been updated !");
+            System.out.println("congrats "+player1.getName()+" your won cards have been updated !");
             if (Table.isEmpty()){
                 System.out.println("chkobba");
                 player1.score= player1.score+1;
@@ -84,7 +88,7 @@ public class Gameservice {
             return ;
         }
         addToTable(chosenCardsFromTable, Table);
-        System.out.println("your sum was not correct you have now lost your card ");
+        System.out.println("your sum was not correct you have now lost your card "+player1.getName());
     }
     public void Round4P(Player player1,Player player2 , Player player3,Player player4,ArrayList<Card> Table ){
         ArrayList<Card> chosenCardsFromTable= new ArrayList<>();
@@ -135,7 +139,7 @@ public class Gameservice {
             playerservice.cardsWonUpdate(player1 , chosenCardsFromTable);
             System.out.println("congrats your won cards have been updated !");
             if (Table.isEmpty()){
-                System.out.println("chkobba");
+                System.out.println("CHKOBBA !");
                 player1.score= player1.score+1;
             }
             updateLaseEat4P(player1 , player2, player3 , player4);
@@ -150,7 +154,7 @@ public class Gameservice {
         player2.lasteat = false ;
     }
     public void updateLaseEat4P(Player player1 , Player player2, Player player3 , Player player4 ){
-        player1.lasteat=true ;
+        player1.lasteat=true  ;
         player2.lasteat=false ;
         player3.lasteat=false ;
         player4.lasteat=false ;
